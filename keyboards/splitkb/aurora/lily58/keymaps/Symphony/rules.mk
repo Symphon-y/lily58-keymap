@@ -1,0 +1,10 @@
+OS_DETECTION_ENABLE = yes
+OLED_ENABLE = yes
+LTO_ENABLE = yes
+RGBLIGHT_ENABLE = no
+RGB_MATRIX_ENABLE = yes
+SPLIT_KEYBOARD = yes
+BOOTMAGIC_ENABLE = yes
+RAW_ENABLE = yes
+SRC += helpers.c
+SRC += effects/fire_effect.c

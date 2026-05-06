@@ -1,0 +1,55 @@
+name: Build Symphony Firmware
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout keymap repo
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt update
+          sudo apt install -y python3 python3-pip git \
+            gcc-avr avr-libc gcc-arm-none-eabi binutils-arm-none-eabi \
+            libusb-dev dfu-programmer dfu-util
+          pip install qmk
+
+      - name: Clone QMK firmware (latest master)
+        run: git clone --depth 1 https://github.com/qmk/qmk_firmware.git $HOME/qmk_firmware
+
+      - name: Configure QMK home and init submodules
+        run: |
+          qmk config user.qmk_home=$HOME/qmk_firmware
+          cd $HOME/qmk_firmware && make git-submodule
+
+      - name: Inject Symphony keymap
+        run: |
+          cp -r keyboards/splitkb/aurora/lily58/keymaps/Symphony \
+            $HOME/qmk_firmware/keyboards/splitkb/aurora/lily58/keymaps/Symphony
+
+      - name: Compile firmware
+        run: |
+          cd $HOME/qmk_firmware
+          qmk compile -e CONVERT_TO=promicro_rp2040 \
+            -kb splitkb/aurora/lily58/rev1 -km Symphony
+
+      - name: Create Release draft
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=${{ github.ref_name }}
+          UF2=$(ls $HOME/qmk_firmware/*.uf2 | head -1)
+          gh release create "$VERSION" \
+            --draft \
+            --title "Symphony $VERSION" \
+            --notes "Compiled firmware for Symphony keymap $VERSION" \
+            "$UF2"
