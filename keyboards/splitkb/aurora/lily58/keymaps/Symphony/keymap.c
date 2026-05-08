@@ -165,47 +165,161 @@ void matrix_init_user(void) {
 bool rgb_matrix_indicators_user(void) {
     rgb_matrix_enable();
 
+    // LED indices are local per-half: 0-4 = indicator strip, 5-10 = row 0,
+    // 11-16 = row 1, 17-22 = row 2, 23-28 = row 3, 29 = LI/RI, 30-33 = thumbs.
+    bool master = is_keyboard_master();
     switch(get_highest_layer(layer_state)) {
         case _GAME:
-            rgb_matrix_set_color_all(128, 17, 0); // A dark, fiery red-orange to represent the lava and intensity of Mordor.
+            rgb_matrix_set_color_all(128, 17, 0);
             fire_effect_update();
-            if (is_keyboard_master()) {
+            if (master) {
                 // WASD + Space in warm yellow — forge sparks against Mordor base
-                rgb_matrix_set_color(14, 250, 192, 0); // W
-                rgb_matrix_set_color(19, 250, 192, 0); // A
-                rgb_matrix_set_color(20, 250, 192, 0); // S
-                rgb_matrix_set_color(21, 250, 192, 0); // D
-                rgb_matrix_set_color(32, 250, 192, 0); // Space (LT,3) — verify index after flash
+                rgb_matrix_set_color(13, 250, 192, 0); // W (L1,2)
+                rgb_matrix_set_color(18, 250, 192, 0); // A (L2,1)
+                rgb_matrix_set_color(19, 250, 192, 0); // S (L2,2)
+                rgb_matrix_set_color(20, 250, 192, 0); // D (L2,3)
+                rgb_matrix_set_color(33, 250, 192, 0); // Space (LT,3)
+            }
+            break;
+        case _NAV:
+            rgb_matrix_set_color_all(0, 0, 0);
+            if (master) {
+                rgb_matrix_set_color(29, 255, 223, 0); // LI   = MO(_NAV)
+                rgb_matrix_set_color(30, 255, 223, 0); // LT,0 = TO(_DEFAULT)
+                rgb_matrix_set_color(32, 255, 223, 0); // LT,2 = MO(_NUM)
+            } else {
+                rgb_matrix_set_color(5,  255, 223, 0); // R0,0 = PgUp
+                rgb_matrix_set_color(10, 255, 223, 0); // R0,5 = Del
+                rgb_matrix_set_color(11, 255, 223, 0); // R1,0 = Home
+                rgb_matrix_set_color(12, 255, 223, 0); // R1,1 = Up
+                rgb_matrix_set_color(13, 255, 223, 0); // R1,2 = End
+                rgb_matrix_set_color(17, 255, 223, 0); // R2,0 = Left
+                rgb_matrix_set_color(18, 255, 223, 0); // R2,1 = Down
+                rgb_matrix_set_color(19, 255, 223, 0); // R2,2 = Right
+                rgb_matrix_set_color(23, 255, 223, 0); // R3,0 = PgDn
+                rgb_matrix_set_color(29, 255, 223, 0); // RI   = TG(_GAME)
+            }
+            break;
+        case _FN:
+            rgb_matrix_set_color_all(0, 0, 0);
+            if (master) {
+                rgb_matrix_set_color(5,  200, 200, 200); // L0,0 = RM_TOGG
+                rgb_matrix_set_color(6,  200, 200, 200); // L0,1 = RM_NEXT
+                rgb_matrix_set_color(7,  200, 200, 200); // L0,2 = RM_HUEU
+                rgb_matrix_set_color(8,  200, 200, 200); // L0,3 = RM_SATU
+                rgb_matrix_set_color(9,  200, 200, 200); // L0,4 = RM_VALU
+                rgb_matrix_set_color(10, 200, 200, 200); // L0,5 = RM_SPDU
+                rgb_matrix_set_color(12, 200, 200, 200); // L1,1 = RM_HUED
+                rgb_matrix_set_color(13, 200, 200, 200); // L1,2 = RM_SATD
+                rgb_matrix_set_color(14, 200, 200, 200); // L1,3 = RM_VALD
+                rgb_matrix_set_color(16, 200, 200, 200); // L1,5 = RM_SPDD
+                rgb_matrix_set_color(29, 200, 200, 200); // LI   = MO(_NAV)
+                rgb_matrix_set_color(30, 200, 200, 200); // LT,0 = TO(_DEFAULT)
+                rgb_matrix_set_color(32, 200, 200, 200); // LT,2 = EE_CLR
+                rgb_matrix_set_color(33, 200, 200, 200); // LT,3 = QK_BOOT
+            } else {
+                rgb_matrix_set_color(5,  200, 200, 200); // R0,0 = F1
+                rgb_matrix_set_color(6,  200, 200, 200); // R0,1 = F2
+                rgb_matrix_set_color(7,  200, 200, 200); // R0,2 = F3
+                rgb_matrix_set_color(8,  200, 200, 200); // R0,3 = F4
+                rgb_matrix_set_color(9,  200, 200, 200); // R0,4 = F5
+                rgb_matrix_set_color(10, 200, 200, 200); // R0,5 = F6
+                rgb_matrix_set_color(11, 200, 200, 200); // R1,0 = F7
+                rgb_matrix_set_color(12, 200, 200, 200); // R1,1 = F8
+                rgb_matrix_set_color(13, 200, 200, 200); // R1,2 = F9
+                rgb_matrix_set_color(14, 200, 200, 200); // R1,3 = F10
+                rgb_matrix_set_color(15, 200, 200, 200); // R1,4 = F11
+                rgb_matrix_set_color(16, 200, 200, 200); // R1,5 = F12
+                rgb_matrix_set_color(17, 200, 200, 200); // R2,0 = Prev
+                rgb_matrix_set_color(18, 200, 200, 200); // R2,1 = Play
+                rgb_matrix_set_color(19, 200, 200, 200); // R2,2 = Next
+                rgb_matrix_set_color(20, 200, 200, 200); // R2,3 = Mute
+                rgb_matrix_set_color(21, 200, 200, 200); // R2,4 = PScr
+                rgb_matrix_set_color(29, 200, 200, 200); // RI   = TG(_GAME)
             }
             break;
         case _NUM:
-            rgb_matrix_set_color_all(34, 139, 34); // Default all to a soft green to represent the lush grass of the Shire.
-            for (uint8_t i = 0; i < DRIVER_LED_TOTAL; i++) {
-                if (!is_keyboard_master() && (i == 5 || i == 6 || i == 7 || i == 11 || i == 12 || i == 13 || i == 17 || i == 18 || i == 19 || i == 23 || i == 24 || i == 25 || i == 30)) {
-                    rgb_matrix_set_color(i, 255, 223, 0); // A warm yellow for the gentle sunlight.
-                };
-            };
+            rgb_matrix_set_color_all(0, 0, 0);
+            if (master) {
+                rgb_matrix_set_color(17, 255, 223, 0); // L2,0 = Shift
+                rgb_matrix_set_color(23, 255, 223, 0); // L3,0 = Ctrl
+                rgb_matrix_set_color(29, 255, 223, 0); // LI   = MO(_NAV)
+                rgb_matrix_set_color(30, 255, 223, 0); // LT,0 = TO(_DEFAULT)
+                rgb_matrix_set_color(33, 255, 223, 0); // LT,3 = KC_ENT
+            } else {
+                rgb_matrix_set_color(5,  255, 223, 0); // R0,0 = Bsp
+                rgb_matrix_set_color(6,  255, 223, 0); // R0,1 = =
+                rgb_matrix_set_color(7,  255, 223, 0); // R0,2 = /
+                rgb_matrix_set_color(8,  255, 223, 0); // R0,3 = *
+                rgb_matrix_set_color(11, 255, 223, 0); // R1,0 = 7
+                rgb_matrix_set_color(12, 255, 223, 0); // R1,1 = 8
+                rgb_matrix_set_color(13, 255, 223, 0); // R1,2 = 9
+                rgb_matrix_set_color(14, 255, 223, 0); // R1,3 = -
+                rgb_matrix_set_color(17, 255, 223, 0); // R2,0 = 4
+                rgb_matrix_set_color(18, 255, 223, 0); // R2,1 = 5
+                rgb_matrix_set_color(19, 255, 223, 0); // R2,2 = 6
+                rgb_matrix_set_color(20, 255, 223, 0); // R2,3 = +
+                rgb_matrix_set_color(23, 255, 223, 0); // R3,0 = 1
+                rgb_matrix_set_color(24, 255, 223, 0); // R3,1 = 2
+                rgb_matrix_set_color(25, 255, 223, 0); // R3,2 = 3
+                rgb_matrix_set_color(26, 255, 223, 0); // R3,3 = Enter
+                rgb_matrix_set_color(29, 255, 223, 0); // RI   = TG(_GAME)
+                rgb_matrix_set_color(30, 255, 223, 0); // RT,0 = Space
+                rgb_matrix_set_color(31, 255, 223, 0); // RT,1 = 0
+                rgb_matrix_set_color(32, 255, 223, 0); // RT,2 = .
+            }
             break;
-        case _NAV:
-            rgb_matrix_set_color_all(34, 139, 34); // Default all to a soft green to represent the lush grass of the Shire.
-            for (uint8_t i = 0; i < DRIVER_LED_TOTAL; i++) {
-                if (!is_keyboard_master() && (i == 11 || i == 12 || i == 13 || i == 17 || i == 18 || i == 19 || i == 23)) {
-                    rgb_matrix_set_color(i, 255, 223, 0); // A warm yellow for the gentle sunlight.
-                };
-            };
+        case _SYM:
+            rgb_matrix_set_color_all(0, 0, 0);
+            if (master) {
+                rgb_matrix_set_color(17, 255, 223, 0); // L2,0 = Shift
+                rgb_matrix_set_color(23, 255, 223, 0); // L3,0 = Ctrl
+                rgb_matrix_set_color(29, 255, 223, 0); // LI   = MO(_NAV)
+                rgb_matrix_set_color(30, 255, 223, 0); // LT,0 = TO(_DEFAULT)
+                rgb_matrix_set_color(32, 255, 223, 0); // LT,2 = MO(_NUM)
+            } else {
+                rgb_matrix_set_color(5,  255, 223, 0); // R0,0 = =>
+                rgb_matrix_set_color(6,  255, 223, 0); // R0,1 = (
+                rgb_matrix_set_color(7,  255, 223, 0); // R0,2 = )
+                rgb_matrix_set_color(8,  255, 223, 0); // R0,3 = /
+                rgb_matrix_set_color(11, 255, 223, 0); // R1,0 = quote
+                rgb_matrix_set_color(12, 255, 223, 0); // R1,1 = <
+                rgb_matrix_set_color(13, 255, 223, 0); // R1,2 = >
+                rgb_matrix_set_color(14, 255, 223, 0); // R1,3 = backslash
+                rgb_matrix_set_color(15, 255, 223, 0); // R1,4 = 8
+                rgb_matrix_set_color(17, 255, 223, 0); // R2,0 = `
+                rgb_matrix_set_color(18, 255, 223, 0); // R2,1 = [
+                rgb_matrix_set_color(19, 255, 223, 0); // R2,2 = ]
+                rgb_matrix_set_color(20, 255, 223, 0); // R2,3 = -
+                rgb_matrix_set_color(23, 255, 223, 0); // R3,0 = ;
+                rgb_matrix_set_color(24, 255, 223, 0); // R3,1 = ,
+                rgb_matrix_set_color(25, 255, 223, 0); // R3,2 = .
+                rgb_matrix_set_color(26, 255, 223, 0); // R3,3 = =
+                rgb_matrix_set_color(29, 255, 223, 0); // RI   = TG(_GAME)
+                rgb_matrix_set_color(30, 255, 223, 0); // RT,0 = Space
+                rgb_matrix_set_color(31, 255, 223, 0); // RT,1 = Bsp
+                rgb_matrix_set_color(32, 255, 223, 0); // RT,2 = RAlt
+            }
             break;
         case _LNAV:
-            rgb_matrix_set_color_all(0, 100, 200); // Cool blue — clear visual cue that you are in the layer menu, not typing.
+            rgb_matrix_set_color_all(0, 100, 200);
+            if (master) {
+                // Q-row layer destinations in bright white
+                rgb_matrix_set_color(12, 255, 255, 255); // L1,1 Q = TO(_FN)
+                rgb_matrix_set_color(13, 255, 255, 255); // L1,2 W = TO(_GAME)
+                rgb_matrix_set_color(14, 255, 255, 255); // L1,3 E = TO(_NAV)
+                rgb_matrix_set_color(15, 255, 255, 255); // L1,4 R = TO(_NUM)
+                rgb_matrix_set_color(16, 255, 255, 255); // L1,5 T = TO(_SYM)
+                rgb_matrix_set_color(30, 255, 255, 255); // LT,0 = TO(_DEFAULT)
+            }
             break;
         default:
-            rgb_matrix_set_color_all(128, 17, 0); // A dark, fiery red-orange to represent the lava and intensity of Mordor.
-            for (uint8_t i = 0; i < DRIVER_LED_TOTAL; i++) {
-                if (i < 4) {
-                    rgb_matrix_set_color(i, 255, 223, 0);
-                }; // Default backlight to a warm sunlight
-            };
-    };
-
+            rgb_matrix_set_color_all(128, 17, 0);
+            for (uint8_t i = 0; i < 4; i++) {
+                rgb_matrix_set_color(i, 255, 223, 0);
+            }
+            break;
+    }
 
     return true;
 }
