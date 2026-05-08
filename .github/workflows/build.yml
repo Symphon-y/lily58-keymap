@@ -42,6 +42,9 @@ jobs:
           qmk compile -e CONVERT_TO=promicro_rp2040 \
             -kb splitkb/aurora/lily58/rev1 -km Symphony
 
+      - name: Generate Lilly Peak keymap JSON
+        run: python3 scripts/gen_keymap_json.py --out lily58.json
+
       - name: Create Release draft
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -52,4 +55,5 @@ jobs:
             --draft \
             --title "Symphony $VERSION" \
             --notes "Compiled firmware for Symphony keymap $VERSION" \
-            "$UF2"
+            "$UF2" \
+            "lily58.json#lily58.json (Lilly Peak keymap config)"
