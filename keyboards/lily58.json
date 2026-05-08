@@ -200,9 +200,9 @@
           "tip": "Hold for NAV layer"
         },
         "RI": {
-          "label": "Cycle",
-          "type": "rotary",
-          "tip": "Rotary: press to cycle layers"
+          "label": "Game",
+          "type": "fn",
+          "tip": "Toggle GAME layer"
         },
         "R3,0": {
           "label": "N",
@@ -233,9 +233,9 @@
           "tip": "Right Control"
         },
         "LT,0": {
-          "label": "FN",
+          "label": "Menu",
           "type": "fn",
-          "tip": "Hold for FN layer (RGB / brightness)"
+          "tip": "Open layer menu"
         },
         "LT,1": {
           "label": "NUM",
@@ -302,8 +302,8 @@
           "type": "alpha"
         },
         "R0,0": {
-          "label": "",
-          "type": "alpha"
+          "label": "PgUp",
+          "type": "mod"
         },
         "R0,1": {
           "label": "",
@@ -322,8 +322,8 @@
           "type": "alpha"
         },
         "R0,5": {
-          "label": "",
-          "type": "alpha"
+          "label": "Del",
+          "type": "mod"
         },
         "L1,0": {
           "label": "",
@@ -454,13 +454,13 @@
           "type": "alpha"
         },
         "RI": {
-          "label": "Cycle",
-          "type": "rotary",
-          "tip": "Rotary: press to cycle layers"
+          "label": "Game",
+          "type": "fn",
+          "tip": "Toggle GAME layer"
         },
         "R3,0": {
-          "label": "",
-          "type": "alpha"
+          "label": "PgDn",
+          "type": "mod"
         },
         "R3,1": {
           "label": "",
@@ -483,8 +483,9 @@
           "type": "alpha"
         },
         "LT,0": {
-          "label": "",
-          "type": "alpha"
+          "label": "Home",
+          "type": "fn",
+          "tip": "Return to DEFAULT layer"
         },
         "LT,1": {
           "label": "",
@@ -551,28 +552,28 @@
           "tip": "Animation speed up"
         },
         "R0,0": {
-          "label": "",
-          "type": "alpha"
+          "label": "F1",
+          "type": "fn"
         },
         "R0,1": {
-          "label": "",
-          "type": "alpha"
+          "label": "F2",
+          "type": "fn"
         },
         "R0,2": {
-          "label": "",
-          "type": "alpha"
+          "label": "F3",
+          "type": "fn"
         },
         "R0,3": {
-          "label": "",
-          "type": "alpha"
+          "label": "F4",
+          "type": "fn"
         },
         "R0,4": {
-          "label": "",
-          "type": "alpha"
+          "label": "F5",
+          "type": "fn"
         },
         "R0,5": {
-          "label": "",
-          "type": "alpha"
+          "label": "F6",
+          "type": "fn"
         },
         "L1,0": {
           "label": "",
@@ -601,28 +602,28 @@
           "tip": "Animation speed down"
         },
         "R1,0": {
-          "label": "",
-          "type": "alpha"
+          "label": "F7",
+          "type": "fn"
         },
         "R1,1": {
-          "label": "",
-          "type": "alpha"
+          "label": "F8",
+          "type": "fn"
         },
         "R1,2": {
-          "label": "",
-          "type": "alpha"
+          "label": "F9",
+          "type": "fn"
         },
         "R1,3": {
-          "label": "",
-          "type": "alpha"
+          "label": "F10",
+          "type": "fn"
         },
         "R1,4": {
-          "label": "",
-          "type": "alpha"
+          "label": "F11",
+          "type": "fn"
         },
         "R1,5": {
-          "label": "",
-          "type": "alpha"
+          "label": "F12",
+          "type": "fn"
         },
         "L2,0": {
           "label": "",
@@ -649,24 +650,28 @@
           "type": "alpha"
         },
         "R2,0": {
-          "label": "",
-          "type": "alpha"
+          "label": "Prev",
+          "type": "fn",
+          "tip": "Previous track"
         },
         "R2,1": {
-          "label": "",
-          "type": "alpha"
+          "label": "Play",
+          "type": "fn",
+          "tip": "Play / Pause"
         },
         "R2,2": {
-          "label": "",
-          "type": "alpha"
+          "label": "Next",
+          "type": "fn",
+          "tip": "Next track"
         },
         "R2,3": {
-          "label": "",
-          "type": "alpha"
+          "label": "Mute",
+          "type": "fn"
         },
         "R2,4": {
-          "label": "",
-          "type": "alpha"
+          "label": "PScr",
+          "type": "fn",
+          "tip": "Print Screen"
         },
         "R2,5": {
           "label": "",
@@ -702,9 +707,9 @@
           "tip": "Hold for NAV layer"
         },
         "RI": {
-          "label": "Cycle",
-          "type": "rotary",
-          "tip": "Rotary: press to cycle layers"
+          "label": "Game",
+          "type": "fn",
+          "tip": "Toggle GAME layer"
         },
         "R3,0": {
           "label": "",
@@ -731,8 +736,9 @@
           "type": "alpha"
         },
         "LT,0": {
-          "label": "",
-          "type": "alpha"
+          "label": "Home",
+          "type": "fn",
+          "tip": "Return to DEFAULT layer"
         },
         "LT,1": {
           "label": "",
@@ -964,9 +970,9 @@
           "tip": "Hold for NAV layer"
         },
         "RI": {
-          "label": "Cycle",
-          "type": "rotary",
-          "tip": "Rotary: press to cycle layers"
+          "label": "Game",
+          "type": "fn",
+          "tip": "Toggle GAME layer"
         },
         "R3,0": {
           "label": "N",
@@ -997,9 +1003,9 @@
           "tip": "Right Control"
         },
         "LT,0": {
-          "label": "Alt",
-          "type": "mod",
-          "tip": "Left Alt"
+          "label": "Menu",
+          "type": "fn",
+          "tip": "Open layer menu"
         },
         "LT,1": {
           "label": "NUM",
@@ -1031,9 +1037,9 @@
           "tip": "Right Alt"
         },
         "RT,3": {
-          "label": "Gui",
+          "label": "Alt",
           "type": "mod",
-          "tip": "Right Gui"
+          "tip": "Left Alt"
         }
       }
     },
@@ -1226,9 +1232,9 @@
           "tip": "Hold for NAV layer"
         },
         "RI": {
-          "label": "Cycle",
-          "type": "rotary",
-          "tip": "Rotary: press to cycle layers"
+          "label": "Game",
+          "type": "fn",
+          "tip": "Toggle GAME layer"
         },
         "R3,0": {
           "label": "1",
@@ -1259,8 +1265,9 @@
           "type": "alpha"
         },
         "LT,0": {
-          "label": "",
-          "type": "alpha"
+          "label": "Home",
+          "type": "fn",
+          "tip": "Return to DEFAULT layer"
         },
         "LT,1": {
           "label": "",
@@ -1485,9 +1492,9 @@
           "tip": "Hold for NAV layer"
         },
         "RI": {
-          "label": "Cycle",
-          "type": "rotary",
-          "tip": "Rotary: press to cycle layers"
+          "label": "Game",
+          "type": "fn",
+          "tip": "Toggle GAME layer"
         },
         "R3,0": {
           "label": ";",
@@ -1518,8 +1525,9 @@
           "type": "alpha"
         },
         "LT,0": {
-          "label": "",
-          "type": "alpha"
+          "label": "Home",
+          "type": "fn",
+          "tip": "Return to DEFAULT layer"
         },
         "LT,1": {
           "label": "",
@@ -1548,6 +1556,251 @@
           "label": "Alt",
           "type": "mod",
           "tip": "Right Alt"
+        },
+        "RT,3": {
+          "label": "",
+          "type": "alpha"
+        }
+      }
+    },
+    {
+      "index": 6,
+      "name": "LNAV",
+      "keys": {
+        "L0,0": {
+          "label": "",
+          "type": "alpha"
+        },
+        "L0,1": {
+          "label": "",
+          "type": "alpha"
+        },
+        "L0,2": {
+          "label": "",
+          "type": "alpha"
+        },
+        "L0,3": {
+          "label": "",
+          "type": "alpha"
+        },
+        "L0,4": {
+          "label": "",
+          "type": "alpha"
+        },
+        "L0,5": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R0,0": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R0,1": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R0,2": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R0,3": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R0,4": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R0,5": {
+          "label": "",
+          "type": "alpha"
+        },
+        "L1,0": {
+          "label": "",
+          "type": "alpha"
+        },
+        "L1,1": {
+          "label": "FN",
+          "type": "fn",
+          "tip": "Swap to FN layer"
+        },
+        "L1,2": {
+          "label": "Game",
+          "type": "fn",
+          "tip": "Swap to GAME layer"
+        },
+        "L1,3": {
+          "label": "NAV",
+          "type": "fn",
+          "tip": "Swap to NAV layer"
+        },
+        "L1,4": {
+          "label": "NUM",
+          "type": "fn",
+          "tip": "Swap to NUM layer"
+        },
+        "L1,5": {
+          "label": "SYM",
+          "type": "fn",
+          "tip": "Swap to SYM layer"
+        },
+        "R1,0": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R1,1": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R1,2": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R1,3": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R1,4": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R1,5": {
+          "label": "",
+          "type": "alpha"
+        },
+        "L2,0": {
+          "label": "",
+          "type": "alpha"
+        },
+        "L2,1": {
+          "label": "",
+          "type": "alpha"
+        },
+        "L2,2": {
+          "label": "",
+          "type": "alpha"
+        },
+        "L2,3": {
+          "label": "",
+          "type": "alpha"
+        },
+        "L2,4": {
+          "label": "",
+          "type": "alpha"
+        },
+        "L2,5": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R2,0": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R2,1": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R2,2": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R2,3": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R2,4": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R2,5": {
+          "label": "",
+          "type": "alpha"
+        },
+        "L3,0": {
+          "label": "",
+          "type": "alpha"
+        },
+        "L3,1": {
+          "label": "",
+          "type": "alpha"
+        },
+        "L3,2": {
+          "label": "",
+          "type": "alpha"
+        },
+        "L3,3": {
+          "label": "",
+          "type": "alpha"
+        },
+        "L3,4": {
+          "label": "",
+          "type": "alpha"
+        },
+        "L3,5": {
+          "label": "",
+          "type": "alpha"
+        },
+        "LI": {
+          "label": "",
+          "type": "alpha"
+        },
+        "RI": {
+          "label": "Game",
+          "type": "fn",
+          "tip": "Toggle GAME layer"
+        },
+        "R3,0": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R3,1": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R3,2": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R3,3": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R3,4": {
+          "label": "",
+          "type": "alpha"
+        },
+        "R3,5": {
+          "label": "",
+          "type": "alpha"
+        },
+        "LT,0": {
+          "label": "Home",
+          "type": "fn",
+          "tip": "Return to DEFAULT layer"
+        },
+        "LT,1": {
+          "label": "",
+          "type": "alpha"
+        },
+        "LT,2": {
+          "label": "",
+          "type": "alpha"
+        },
+        "LT,3": {
+          "label": "",
+          "type": "alpha"
+        },
+        "RT,0": {
+          "label": "",
+          "type": "alpha"
+        },
+        "RT,1": {
+          "label": "",
+          "type": "alpha"
+        },
+        "RT,2": {
+          "label": "",
+          "type": "alpha"
         },
         "RT,3": {
           "label": "",
