@@ -149,9 +149,38 @@ KEYCODE_MAP: dict[str, dict] = {
     "KC_NO":   {"label": "",     "type": "alpha"},
     "KC_TRNS": {"label": "",     "type": "alpha"},
 
+    # ── Function keys ─────────────────────────────────────────────────────────
+    "KC_F1":  {"label": "F1",  "type": "fn"},
+    "KC_F2":  {"label": "F2",  "type": "fn"},
+    "KC_F3":  {"label": "F3",  "type": "fn"},
+    "KC_F4":  {"label": "F4",  "type": "fn"},
+    "KC_F5":  {"label": "F5",  "type": "fn"},
+    "KC_F6":  {"label": "F6",  "type": "fn"},
+    "KC_F7":  {"label": "F7",  "type": "fn"},
+    "KC_F8":  {"label": "F8",  "type": "fn"},
+    "KC_F9":  {"label": "F9",  "type": "fn"},
+    "KC_F10": {"label": "F10", "type": "fn"},
+    "KC_F11": {"label": "F11", "type": "fn"},
+    "KC_F12": {"label": "F12", "type": "fn"},
+
+    # ── Media / utility ───────────────────────────────────────────────────────
+    "KC_MPRV": {"label": "Prev", "type": "fn", "tip": "Previous track"},
+    "KC_MPLY": {"label": "Play", "type": "fn", "tip": "Play / Pause"},
+    "KC_MNXT": {"label": "Next", "type": "fn", "tip": "Next track"},
+    "KC_MUTE": {"label": "Mute", "type": "fn"},
+    "KC_PSCR": {"label": "PScr", "type": "fn", "tip": "Print Screen"},
+
+    # ── Layer navigation ──────────────────────────────────────────────────────
+    "TO(_LNAV)":    {"label": "Menu",  "type": "fn",  "tip": "Open layer menu"},
+    "TO(_DEFAULT)": {"label": "Home",  "type": "fn",  "tip": "Return to DEFAULT layer"},
+    "TO(_FN)":      {"label": "FN",    "type": "fn",  "tip": "Swap to FN layer"},
+    "TO(_GAME)":    {"label": "Game",  "type": "fn",  "tip": "Swap to GAME layer"},
+    "TO(_NAV)":     {"label": "NAV",   "type": "fn",  "tip": "Swap to NAV layer"},
+    "TO(_NUM)":     {"label": "NUM",   "type": "fn",  "tip": "Swap to NUM layer"},
+    "TO(_SYM)":     {"label": "SYM",   "type": "fn",  "tip": "Swap to SYM layer"},
+    "TG(_GAME)":    {"label": "Game",  "type": "fn",  "tip": "Toggle GAME layer"},
+
     # ── Custom Symphony keycodes ──────────────────────────────────────────────
-    "KC_NEXT_LAYER": {"label": "Cycle", "type": "rotary",
-                      "tip": "Rotary: press to cycle layers"},
     "KC_ARROW_FUNC": {"label": "=>",    "type": "fn",
                       "tip": "Custom: tap '=' then '>'"},
     "KC_QUOTE_FUNC": {"label": "'",     "sub": "?", "shifted": '"', "type": "fn",

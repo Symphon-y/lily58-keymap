@@ -58,67 +58,70 @@ enum layers {
     _GAME,
     _NUM,
     _SYM,
+    _LNAV,
     _LAYERS
 };
 
 enum keycodes {
-    KC_NEXT_LAYER = QK_USER,
-    KC_ARROW_FUNC,
+    KC_ARROW_FUNC = QK_USER,
     KC_QUOTE_FUNC
 };
-
-// 1st layer on the cycle
-#define LAYER_CYCLE_START 0
-// Last layer on the cycle
-#define LAYER_CYCLE_END (_LAYERS - 1)
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_DEFAULT] = LAYOUT(
         QK_GESC,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                      KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS,
         KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                      KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC,
         KC_LSFT, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,                      KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,
-        KC_LCTL, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    MO(_NAV),  KC_NEXT_LAYER, KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLASH, KC_RCTL,
-                                   MO(_FN), MO(_NUM), MO(_SYM), KC_ENT,             KC_SPACE, KC_BSPC, KC_RALT, KC_RGUI
+        KC_LCTL, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    MO(_NAV),  TG(_GAME), KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLASH, KC_RCTL,
+                                   TO(_LNAV), MO(_NUM), MO(_SYM), KC_ENT,        KC_SPACE, KC_BSPC, KC_RALT, KC_RGUI
     ),
 
     [_FN] = LAYOUT(
-        RM_TOGG, RM_NEXT, RM_HUEU, RM_SATU, RM_VALU, RM_SPDU,                       KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
-        KC_NO,   RM_HUED, RM_SATD, RM_VALD, KC_NO,   RM_SPDD,                       KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
-        KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,                         KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
-        KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   MO(_NAV),    KC_NEXT_LAYER,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
-                                    KC_NO,   KC_NO,   EE_CLR,   QK_BOOT,               KC_NO,   KC_NO,   KC_NO,   KC_NO
+        RM_TOGG, RM_NEXT, RM_HUEU, RM_SATU, RM_VALU, RM_SPDU,                       KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,
+        KC_NO,   RM_HUED, RM_SATD, RM_VALD, KC_NO,   RM_SPDD,                       KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,  KC_F12,
+        KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,                         KC_MPRV, KC_MPLY, KC_MNXT, KC_MUTE, KC_PSCR, KC_NO,
+        KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   MO(_NAV),    TG(_GAME),   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
+                                    TO(_DEFAULT), KC_NO,   EE_CLR,  QK_BOOT,         KC_NO,   KC_NO,   KC_NO,   KC_NO
     ),
 
     [_NAV] = LAYOUT(
-        KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,                         KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
+        KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,                         KC_PGUP, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_DEL,
         KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,                         KC_HOME, KC_UP,   KC_END,  KC_NO,   KC_NO,   KC_NO,
         KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,                         KC_LEFT, KC_DOWN, KC_RGHT, KC_NO,   KC_NO,   KC_NO,
-        KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,    KC_NEXT_LAYER,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
-                                    KC_NO,   KC_NO,   MO(_NUM),   KC_NO,               KC_NO,   KC_NO,   KC_NO,   KC_NO
+        KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,    TG(_GAME),   KC_PGDN, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
+                                    TO(_DEFAULT), KC_NO,   MO(_NUM), KC_NO,           KC_NO,   KC_NO,   KC_NO,   KC_NO
     ),
 
     [_GAME] = LAYOUT(
         QK_GESC,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                      KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS,
         KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                      KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC,
         KC_LSFT, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,                      KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,
-        KC_LCTL, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    MO(_NAV),  KC_NEXT_LAYER, KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLASH, KC_RCTL,
-                                   KC_LALT, MO(_NUM), MO(_SYM), KC_SPACE,             KC_ENT, KC_BSPC, KC_RALT, KC_RGUI
+        KC_LCTL, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    MO(_NAV),  TG(_GAME), KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLASH, KC_RCTL,
+                                   TO(_LNAV), MO(_NUM), MO(_SYM), KC_SPACE,      KC_ENT, KC_BSPC, KC_RALT, KC_LALT
     ),
 
     [_NUM] = LAYOUT(
         KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,                         KC_BSPC,    KC_EQUAL,   KC_SLASH,   KC_KP_ASTERISK,   KC_NO,   KC_NO,
         KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,                         KC_7,       KC_8,       KC_9,       KC_KP_MINUS,    KC_NO,   KC_NO,
         KC_LSFT,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,                         KC_4,       KC_5,       KC_6,       KC_KP_PLUS,     KC_NO,   KC_NO,
-        KC_LCTL,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,  MO(_NAV),    KC_NEXT_LAYER,   KC_1,   KC_2,   KC_3,   KC_KP_ENTER,   KC_NO,   KC_NO,
-                                    KC_NO,   KC_NO,   KC_NO,   KC_ENT,               KC_SPACE,   KC_0,   KC_KP_DOT,   KC_NO
+        KC_LCTL,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,  MO(_NAV),    TG(_GAME),   KC_1,   KC_2,   KC_3,   KC_KP_ENTER,   KC_NO,   KC_NO,
+                                    TO(_DEFAULT), KC_NO,   KC_NO,   KC_ENT,          KC_SPACE,   KC_0,   KC_KP_DOT,   KC_NO
     ),
 
     [_SYM] = LAYOUT(
         KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,                                 KC_ARROW_FUNC,              S(KC_9),                S(KC_0),                KC_SLASH,   KC_NO,   KC_NO,
         KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,                                 KC_QUOTE_FUNC,              S(KC_COMMA),  S(KC_DOT), KC_BACKSLASH,   KC_8,   KC_NO,
        KC_LSFT,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,                                 KC_GRAVE,                    KC_LEFT_BRACKET,        KC_RIGHT_BRACKET,       KC_MINUS,   KC_NO, KC_NO,
-        KC_LCTL,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   MO(_NAV),        KC_NEXT_LAYER,  KC_SEMICOLON,               KC_COMMA,               KC_DOT,                 KC_EQUAL,   KC_NO,   KC_NO,
-                                    KC_NO,   KC_NO,   MO(_NUM),   KC_NO,              KC_SPACE,  KC_BSPC,   KC_RALT,   KC_NO
+        KC_LCTL,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   MO(_NAV),        TG(_GAME),  KC_SEMICOLON,               KC_COMMA,               KC_DOT,                 KC_EQUAL,   KC_NO,   KC_NO,
+                                    TO(_DEFAULT), KC_NO,   MO(_NUM),   KC_NO,              KC_SPACE,  KC_BSPC,   KC_RALT,   KC_NO
+    ),
+
+    [_LNAV] = LAYOUT(
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                     KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_TRNS, TO(_FN), TO(_GAME), TO(_NAV), TO(_NUM), TO(_SYM),               KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                     KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, TG(_GAME), KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+                                   TO(_DEFAULT), KC_TRNS, KC_TRNS, KC_TRNS,       KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
     )
 
 };
@@ -127,24 +130,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
   bool is_keypress = is_key_press(keycode, record);
 
   switch (keycode) {
-    case KC_NEXT_LAYER:
-      if (!is_keypress) {
-        return false;
-      }
-
-      uint8_t current_layer = get_highest_layer(layer_state);
-
-      // Check if we are within the range, if not quit
-      if (current_layer > LAYER_CYCLE_END || current_layer < LAYER_CYCLE_START) {
-        return false;
-      }
-
-      uint8_t next_layer = current_layer + 1;
-      if (next_layer > LAYER_CYCLE_END) {
-          next_layer = LAYER_CYCLE_START;
-      }
-      layer_move(next_layer);
-      return false;
     case KC_ARROW_FUNC:
         if (!is_keypress) {
             return false;
@@ -184,6 +169,14 @@ bool rgb_matrix_indicators_user(void) {
         case _GAME:
             rgb_matrix_set_color_all(128, 17, 0); // A dark, fiery red-orange to represent the lava and intensity of Mordor.
             fire_effect_update();
+            if (is_keyboard_master()) {
+                // WASD + Space in warm yellow — forge sparks against Mordor base
+                rgb_matrix_set_color(14, 250, 192, 0); // W
+                rgb_matrix_set_color(19, 250, 192, 0); // A
+                rgb_matrix_set_color(20, 250, 192, 0); // S
+                rgb_matrix_set_color(21, 250, 192, 0); // D
+                rgb_matrix_set_color(32, 250, 192, 0); // Space (LT,3) — verify index after flash
+            }
             break;
         case _NUM:
             rgb_matrix_set_color_all(34, 139, 34); // Default all to a soft green to represent the lush grass of the Shire.
@@ -200,6 +193,9 @@ bool rgb_matrix_indicators_user(void) {
                     rgb_matrix_set_color(i, 255, 223, 0); // A warm yellow for the gentle sunlight.
                 };
             };
+            break;
+        case _LNAV:
+            rgb_matrix_set_color_all(0, 100, 200); // Cool blue — clear visual cue that you are in the layer menu, not typing.
             break;
         default:
             rgb_matrix_set_color_all(128, 17, 0); // A dark, fiery red-orange to represent the lava and intensity of Mordor.
@@ -221,6 +217,14 @@ bool encoder_update_user(uint8_t index, bool clockwise) {
         switch (get_highest_layer(layer_state)) {
             case _DEFAULT:
                 // Control volume on the default layer
+                if (clockwise) {
+                    tap_code(KC_VOLU);
+                } else {
+                    tap_code(KC_VOLD);
+                }
+                break;
+            case _GAME:
+                // Control volume in game mode
                 if (clockwise) {
                     tap_code(KC_VOLU);
                 } else {
@@ -277,6 +281,9 @@ bool oled_task_user(void) {
                 break;
             case _SYM:
                 oled_write_P(PSTR("SYM\n"), false);
+                break;
+            case _LNAV:
+                oled_write_P(PSTR("MENU\n"), false);
                 break;
             default:
                 // Or use the write_ln shortcut over adding '\n' to the end of your string
